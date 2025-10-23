@@ -1,0 +1,46 @@
+@use "variables" as v;
+
+//TYPOGRAPHY
+
+@mixin text-preset-1 {
+  font-size: v.$font-size-2xl;
+  font-family: v.$font-secondary;
+  font-weight: bold;
+  letter-spacing: 0;
+}
+@mixin text-preset-2 {
+  font-size: v.$font-size-xs;
+  line-height: 110%;
+  font-weight: bold;
+  letter-spacing: 0;
+}
+@mixin text-preset-3 {
+  font-size: v.$font-size-xs;
+  font-weight: 500;
+  line-height: 160%;
+  letter-spacing: 0;
+}
+@mixin text-preset-4 {
+  font-size: v.$font-size-2xs;
+  font-weight: 500;
+  line-height: 120%;
+  letter-spacing: 5px;
+}
+@mixin text-preset-5 {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 120%;
+  letter-spacing: 0;
+}
+
+@mixin tablet {
+  @media (min-width: v.$bp-tablet) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: v.$bp-desktop) {
+    @content;
+  }
+}

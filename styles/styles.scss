@@ -1,0 +1,90 @@
+@use "variables" as v;
+@use "mixins" as m;
+@use "reset";
+
+body {
+  background-color: v.$color-cream;
+}
+
+.wrapper {
+  padding: 5rem 0;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.product-card {
+  margin: 0 auto;
+  display: grid;
+  width: min(95%, 60rem);
+  background-color: v.$color-white;
+  border-radius: v.$radius-8;
+  overflow: hidden;
+
+  &__content {
+    padding: v.$space-400;
+    display: flex;
+    flex-direction: column;
+    gap: v.$space-300;
+    text-align: left;
+  }
+
+  &__description {
+    @include m.text-preset-3;
+    color: v.$color-grey;
+  }
+
+  &__discount-price {
+    @include m.text-preset-1;
+    color: v.$color-green-500;
+  }
+
+  &__image {
+    overflow: hidden;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__original-price {
+    @include m.text-preset-5;
+    color: v.$color-grey;
+  }
+
+  &__product-name {
+    @include m.text-preset-4;
+    text-transform: uppercase;
+    color: v.$color-grey;
+  }
+
+  &__prices-container {
+    display: flex;
+    gap: v.$space-200;
+    align-items: center;
+  }
+
+  &__title {
+    @include m.text-preset-1;
+  }
+}
+
+.btn {
+  @include m.text-preset-2;
+  display: flex;
+  padding: v.$space-150 v.$space-250;
+  gap: v.$space-100;
+  background-color: v.$color-green-500;
+  justify-content: center;
+  align-items: center;
+  color: v.$color-white;
+  border-radius: v.$radius-8;
+  transition: 0.3s background-color;
+}
+
+.btn:hover {
+  background-color: v.$color-green-700;
+}
+
+@include m.tablet {
+  .product-card {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
